@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بدلها - منصة التبادل والشراء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo { 
+            font-size: 2.2rem; 
+            font-weight: 700; 
+            color: white; 
+            text-decoration: none;
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 25px;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 3.5rem 1rem 1.2rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .search-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn { 
+            padding: 0.9rem 1.8rem; 
+            border: none; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: all 0.3s; 
+            text-decoration: none; 
+            display: inline-block;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before { left: 100%; }
+
+        .btn-primary { background: white; color: #ff6b6b; box-shadow: 0 5px 15px rgba(255,107,107,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,107,107,0.4); }
+        .btn-success { background: #28a745; color: white; box-shadow: 0 5px 15px rgba(40,167,69,0.3); }
+        .btn-success:hover { transform: translateY(-3px); }
+        .btn-swap { background: linear-gradient(45deg, #667eea, #764ba2); color: white; box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+        .btn-swap:hover { transform: translateY(-3px); }
+
+        /* Hero */
+        .hero {
+             background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80') center/cover;
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(255,107,107,0.2) 0%, transparent 70%);
+        }
+
+        .hero-content { 
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 { 
+            font-size: 4rem; 
+            margin-bottom: 1.5rem; 
+            font-weight: 700;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p { 
+            font-size: 1.4rem; 
+            margin-bottom: 2.5rem; 
+            opacity: 0.95;
+        }
+
+        .hero-buttons { 
+            display: flex; 
+            gap: 1.5rem; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+        }
+
+        /* Main Container */
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 0 2rem; 
+        }
+
+        /* Filters */
+        .filters {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2.5rem;
+            border-radius: 25px;
+            margin: 3rem 0;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.8);
+            color: #666;
+            border: 2px solid rgba(255,255,255,0.5);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn.active { 
+            background: linear-gradient(45deg, #ff6b6b, #feca57); 
+            color: white; 
+            border-color: transparent;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+
+        /* Items Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #ff6b6b);
+        }
+
+        .item-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .item-image:hover {
+            transform: scale(1.05);
+        }
+
+        .item-info {
+            padding: 2rem;
+        }
+
+        .item-title { 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            margin-bottom: 0.8rem; 
+            color: #2c3e50; 
+            line-height: 1.3;
+        }
+
+        .item-price { 
+            color: #ff6b6b; 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            margin-bottom: 1.2rem; 
+        }
+
+        .item-tags {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        /* Add Item Form */
+        .add-item-form {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            color: white;
+            box-shadow: 0 20px 60px rgba(102,126,234,0.3);
+        }
+
+        .add-item-form h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.8rem; 
+            font-weight: 600; 
+            opacity: 0.95;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+            background: white;
+        }
+
+        .form-submit {
+            width: 100%;
+            font-size: 1.3rem;
+            padding: 1.3rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            width: 90%;
+            border-radius: 30px;
+            padding: 3rem;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .close { 
+            position: absolute; 
+            top: 1.5rem; 
+            left: 2rem; 
+            font-size: 2.5rem; 
+            cursor: pointer; 
+            color: #999; 
+            font-weight: 300;
+            transition: all 0.3s;
+        }
+
+        .close:hover { color: #ff6b6b; transform: scale(1.2); }
+
+        /* Account Form Style */
+        .account-box {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .account-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .account-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .account-group input {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 15px;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+            transition: all 0.3s;
+        }
+
+        .account-group input:focus {
+            background: white;
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        .account-btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .account-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-danger {
+    background: #e74c3c;
+    color: white;
+    box-shadow: 0 5px 15px rgba(231,76,60,0.3);
+}
+
+.btn-danger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(231,76,60,0.4);
+}
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .filters { flex-direction: column; align-items: stretch; text-align: center; }
+            .form-row { grid-template-columns: 1fr; }
+            .nav-actions { flex-direction: column; gap: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">بدل<span>ها</span></a>
+            <div class="search-box">
+                <button class="search-btn">🔍</button>
+                <input type="text" class="search-input" placeholder="ابحث عن حاجة... هدوم، كتب، أدوات">
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-primary" onclick="openAddModal()">+ أضف حاجة</a>
+                <a href="#" class="btn btn-success" onclick="showUserSwaps()">التبادلات</a>
+                <a href="#" class="btn btn-swap" onclick="openAccountForm()">حسابي</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+   <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.4)), 
+    url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80') center/cover;">
+    <div class="hero-content">
+        <h1>اكتشف - اشتري - بدّل</h1>
+        <p>هدوم • كتب • أدوات • ألعاب • وأكتر... كل حاجة هنا!</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="showAllProducts()">تصفح المنتجات</button>
+            <button class="btn btn-success" onclick="showSwapItems()">ابدأ تبادل</button>
+        </div>
+    </div>
+</section>
+
+    <!-- Filters -->
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="clothes">هدوم</button>
+            <button class="filter-btn" data-filter="books">كتب</button>
+            <button class="filter-btn" data-filter="tools">أدوات</button>
+            <button class="filter-btn" data-filter="free">مجاني</button>
+            <button class="filter-btn" data-filter="swap">تبادل</button>
+        </div>
+
+        <!-- Add Item Form -->
+        <div class="add-item-form" id="addForm">
+            <h2 style="margin-bottom: 1.5rem; color: #333;">🚀 أضف حاجتك دلوقتي</h2>
+            <form id="addItemForm">
+                <div class="form-group">
+                    <label>اسم الحاجة</label>
+                    <input type="text" id="itemName" placeholder="مثال: جاكيت شتوي">
+                </div>
+                <div class="form-group">
+                    <label>السعر (اختياري)</label>
+                    <input type="number" id="itemPrice" placeholder="0 للتبادل بس">
+                </div>
+                <div class="form-group">
+                    <label>النوع</label>
+                    <select id="itemType">
+                        <option value="clothes">هدوم</option>
+                        <option value="books">كتب</option>
+                        <option value="tools">أدوات</option>
+                        <option value="other">تاني</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>صورة (رابط)</label>
+                    <input type="url" id="itemImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="itemDesc" rows="3" placeholder="وصف الحاجة..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.2rem; padding: 1rem;">📤 نشر الحاجة</button>
+            </form>
+        </div>
+
+        <!-- Items Grid -->
+        <div class="items-grid" id="itemsGrid">
+            <!-- المنتجات هتظهر هنا -->
+        </div>
+    </div>
+
+    <!-- Item Modal -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="accountForm" class="modal">
+        <div class="modal-content account-box">
+            <span class="close" onclick="closeAccountForm()">&times;</span>
+            <h2 class="account-title">👤 إنشاء حساب</h2>
+            <div class="account-group">
+                <input type="text" placeholder="الاسم">
+            </div>
+            <div class="account-group">
+                <input type="email" placeholder="الإيميل">
+            </div>
+            <div class="account-group">
+                <input type="password" placeholder="الباسورد">
+            </div>
+            <button class="account-btn">تسجيل</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. البيانات الأساسية
+        let items = [
+            {
+                id: 1,
+                title: "جاكيت شتوي ممتاز",
+                price: 250,
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                type: "clothes",
+                tags: ["جديد", "شحن", "تبادل"],
+                desc: "جاكيت شتوي حالة ممتازة، مقاس M، ينفع تبادل بكتب أو ساعة"
+            },
+            {
+                id: 2,
+                title: "كتب برمجة (3 كتب)",
+                price: 0,
+                image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                type: "books",
+                tags: ["تبادل", "مجاني"],
+                desc: "3 كتب برمجة Python, JS, HTML - تبادل بس!"
+            },
+            {
+                id: 3,
+                title: "مثقاب كهربائي",
+                price: 150,
+                image: "https://images.unsplash.com/photo-1581235690753-59f4f7d470a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                type: "tools",
+                tags: ["شحن", "ضمان"],
+                desc: "مثقاب Bosch قوي، مستخدم مرة واحدة"
+            },
+            {
+                id: 4,
+                title: "بنطلون جينز Levi's",
+                price: 300,
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                type: "clothes",
+                tags: ["جديد", "شحن"],
+                desc: "بنطلون جينز أصلي مقاس 32"
+            }
+        ];
+
+        let filteredItems = [...items];
+        let userSwaps = []; // قائمة التبادلات الخاصة بالمستخدم
+
+        // 2. وظيفة عرض العناصر
+        function renderItems(itemsToShow) {
+            const grid = document.getElementById('itemsGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = itemsToShow.map(item => `
+                <div class="item-card" data-type="${item.type}">
+                    <img src="${item.image}" alt="${item.title}" class="item-image" onclick="openModal(${item.id})">
+                    <div class="item-info">
+                        <h3 class="item-title">${item.title}</h3>
+                        <div class="item-price">${item.price ? item.price + ' جنيه' : 'تبادل فقط'}</div>
+                        <div class="item-tags">
+                            ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-primary" onclick="openModal(${item.id})" style="flex: 1;">تفاصيل</button>
+                            <button class="btn btn-success" onclick="swapItem(${item.id})">تبادل</button>
+                            ${item.price ? `<button class="btn btn-swap" onclick="buyItem(${item.id})" style="padding: 0.5rem 1rem;">شراء</button>` : ''}
+                            <button class="btn btn-danger" onclick="deleteItem(${item.id})" style="padding: 0.5rem 1rem;"> حذف</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. وظائف Hero Buttons والـ Navigation
+        function showAllProducts() {
+            filteredItems = [...items];
+            renderItems(filteredItems);
+            document.querySelector('.filter-btn[data-filter="all"]').click();
+            document.getElementById("itemsGrid").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function showSwapItems() {
+            const swapItems = items.filter(item => 
+                item.tags.includes("تبادل") || item.price === 0
+            );
+            filteredItems = swapItems;
+            renderItems(filteredItems);
+            document.querySelector('.filter-btn[data-filter="swap"]').click();
+            document.getElementById("itemsGrid").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function showUserSwaps() {
+            if (userSwaps.length === 0) {
+                alert("📭 لسه مافيش تبادلات عندك! ابدأ تبادل حاجة الأول");
+                showAllProducts();
+                return;
+            }
+            const swappedItems = items.filter(item => userSwaps.includes(item.id));
+            filteredItems = swappedItems;
+            renderItems(filteredItems);
+            document.getElementById("itemsGrid").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function openAddModal() {
+            document.getElementById("addForm").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        // 4. نظام الفلترة
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                if (filter === 'all') {
+                    filteredItems = [...items];
+                } else if (filter === 'free') {
+                    filteredItems = items.filter(item => item.price === 0);
+                } else if (filter === 'swap') {
+                    filteredItems = items.filter(item => item.tags.includes('تبادل'));
+                } else {
+                    filteredItems = items.filter(item => item.type === filter);
+                }
+                renderItems(filteredItems);
+            });
+        });
+
+        // 5. إضافة عنصر جديد
+        const addItemForm = document.getElementById('addItemForm');
+        if (addItemForm) {
+            addItemForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const priceInput = document.getElementById('itemPrice').value.trim();
+                const priceValue = priceInput === '' ? 0 : parseInt(priceInput) || 0;
+                
+                const newItem = {
+                    id: Date.now(),
+                    title: document.getElementById('itemName').value,
+                    price: priceValue,
+                    image: document.getElementById('itemImage').value || 'https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                    type: document.getElementById('itemType').value,
+                    tags: ['جديد', priceValue === 0 ? 'تبادل' : 'شحن'],
+                    desc: document.getElementById('itemDesc').value || 'حاجة ممتازة جاهزة للتبادل أو البيع'
+                };
+
+                items.unshift(newItem); 
+                filteredItems = [...items];
+                renderItems(filteredItems);
+                
+                addItemForm.reset();
+                alert('✅ تم نشر حاجتك بنجاح!');
+            });
+        }
+
+        // 6. وظائف الـ Modal
+        function openModal(id) {
+            const item = items.find(i => i.id === id);
+            const modalBody = document.getElementById('modalBody');
+            const modal = document.getElementById('itemModal');
+            
+            if (!item || !modalBody || !modal) return;
+
+            modalBody.innerHTML = `
+                <img src="${item.image}" alt="${item.title}" style="width: 100%; height: 300px; object-fit: cover; border-radius: 20px; margin-bottom: 2rem;">
+                <h2 style="color: #2c3e50; margin-bottom: 1rem;">${item.title}</h2>
+                <div style="font-size: 2rem; color: #ff6b6b; font-weight: 700; margin-bottom: 1.5rem;">
+                    ${item.price ? item.price + ' جنيه' : '🔄 تبادل فقط'}
+                </div>
+                <p style="color: #666; line-height: 1.7; margin-bottom: 2rem;">${item.desc}</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-success" style="flex: 1; padding: 1rem;" onclick="startSwap(${item.id})">🚀 ابدأ تبادل</button>
+                    ${item.price ? `<button class="btn btn-primary" style="flex: 1; padding: 1rem;" onclick="buyNow(${item.id})">🛒 اشتري دلوقتي</button>` : ''}
+                    <button class="btn btn-swap" style="flex: 1; padding: 1rem;" onclick="contactSeller(${item.id})">📞 اتصل بالبائع</button>
+                </div>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('itemModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function closeAccountForm() {
+            const modal = document.getElementById('accountForm');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function openAccountForm() {
+            const modal = document.getElementById('accountForm');
+            if (modal) modal.style.display = 'flex';
+        }
+
+        // 7. وظائف الأزرار التفاعلية
+        function swapItem(id) {
+            const item = items.find(i => i.id === id);
+            if (!userSwaps.includes(id)) {
+                userSwaps.push(id);
+                alert(`🔄 تم إضافة "${item.title}" لتبادلاتك! شوفها في قسم "التبادلات"`);
+            } else {
+                alert(`✅ "${item.title}" موجودة فعلاً في تبادلاتك`);
+            }
+        }
+
+        function buyItem(id) {
+            const item = items.find(i => i.id === id);
+            if (confirm(`هل أنت متأكد من شراء "${item.title}" بـ ${item.price} جنيه؟`)) {
+                alert('✅ تم الطلب بنجاح! سيتم التواصل معك قريباً.');
+            }
+        }
+
+        function startSwap(id) {
+            swapItem(id);
+            closeModal();
+        }
+
+        function buyNow(id) {
+            alert('🛒 تم الانتقال للدفع الآلي!');
+        }
+
+        function contactSeller(id) {
+            alert('📞 تم فتح الواتساب مع البائع...');
+            window.open('https://wa.me/20123456789', '_blank');
+        }
+
+        // 8. البحث المحسن 🔥
+const searchInput = document.querySelector('.search-input');
+if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        
+        if (query === "") {
+            renderItems(filteredItems);
+            return;
+        }
+
+        // توحيد الحروف العربية
+        const normalizedQuery = query.replace(/[أإآا]/g, 'ا');
+        
+        const results = filteredItems.filter(item => {
+            const normalizedTitle = item.title.toLowerCase().replace(/[أإآا]/g, 'ا');
+            const normalizedDesc = item.desc.toLowerCase().replace(/[أإآا]/g, 'ا');
+            
+            return normalizedTitle.includes(normalizedQuery) ||
+                   normalizedDesc.includes(normalizedQuery) ||
+                   item.tags.some(tag => tag.toLowerCase().includes(normalizedQuery));
+        });
+
+        renderItems(results);
+    });
+}
+        
+
+        // 9. إغلاق الـ Modal عند الضغط بالخارج
+        window.onclick = function(event) {
+            const itemModal = document.getElementById('itemModal');
+            const accountModal = document.getElementById('accountForm');
+            if (event.target === itemModal) {
+                closeModal();
+            }
+            if (event.target === accountModal) {
+                closeAccountForm();
+            }
+        }
+
+        function deleteItem(id) {
+    if (confirm("هل أنت متأكد أنك تريد حذف هذا المنتج؟")) {
+
+        // حذف من المصفوفة
+        items = items.filter(item => item.id !== id);
+
+        // تحديث العرض
+        filteredItems = [...items];
+        renderItems(filteredItems);
+
+        alert("🗑️ تم حذف المنتج بنجاح");
+    }
+}
+
+        // تهيئة العرض الأول
+        renderItems(items);
+    </script>
+</body>
+</html>
